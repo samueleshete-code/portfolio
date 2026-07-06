@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Samuel Eshete | Frontend Web Developer — Ethiopia</title>
+  <meta name="description" content="Samuel Eshete is a Frontend Web Developer from Addis Ababa, Ethiopia specializing in React, modern CSS, and pixel-perfect responsive web applications." />
+  <meta name="keywords" content="Samuel Eshete, frontend developer, React developer, portfolio, Ethiopia, web developer, HTML CSS JavaScript" />
+  <meta name="author" content="Samuel Eshete" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://samueleshete.dev/" />
+
+  <!-- Open Graph (Facebook / LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://samueleshete.dev/" />
+  <meta property="og:title" content="Samuel Eshete | Frontend Web Developer" />
+  <meta property="og:description" content="Passionate frontend developer crafting modern, responsive, and accessible web experiences. Available for internships and freelance work." />
+  <meta property="og:image" content="assets/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Samuel Eshete | Frontend Web Developer" />
+  <meta name="twitter:description" content="Passionate frontend developer crafting modern, responsive, and accessible web experiences." />
+  <meta name="twitter:image" content="assets/og-image.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate icon" href="assets/favicon.ico" />
+
+  <!-- Preload critical fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons (async-friendly crossorigin) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uu0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- Skip to main content (keyboard accessibility) -->
+<a href="#home" class="skip-link">Skip to main content</a>
+
+<!-- ==================== LOADING SCREEN ==================== -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo">SE</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Loading...</p>
+  </div>
+</div>
+
+<!-- ==================== CURSOR ==================== -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+
+<!-- ==================== NAVBAR ==================== -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo" aria-label="Samuel Eshete — home">
+      <span class="logo-bracket" aria-hidden="true">&lt;</span>SE<span class="logo-bracket" aria-hidden="true">/&gt;</span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+      <ul class="nav-list" role="list">
+        <li><a href="#home"         class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#skills"       class="nav-link">Skills</a></li>
+        <li><a href="#services"     class="nav-link">Services</a></li>
+        <li><a href="#portfolio"    class="nav-link">Portfolio</a></li>
+        <li><a href="#resume"       class="nav-link">Resume</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+        <li><a href="#contact"      class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Toggle label updated dynamically by JS -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+        <i class="fas fa-sun" id="themeIcon" aria-hidden="true"></i>
+      </button>
+      <a href="#contact" class="btn btn-primary nav-cta">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-gradient-1"></div>
+    <div class="hero-gradient-2"></div>
+    <div class="hero-gradient-3"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-content" data-aos="fade-right">
+      <div class="hero-badge" role="status"><span class="badge-dot" aria-hidden="true"></span> Available for Work</div>
+      <h1 class="hero-name">Samuel <span class="gradient-text">Eshete</span></h1>
+      <!-- Role subtitle: uses p not h2 to avoid heading hierarchy skip -->
+      <p class="hero-role" aria-live="polite">
+        <span class="role-prefix">I'm a </span>
+        <span class="typing-text" id="typingText"></span><span class="cursor-blink" aria-hidden="true">|</span>
+      </p>
+      <p class="hero-bio">Passionate about crafting modern, responsive, and pixel-perfect web experiences that make a real impact. Turning ideas into beautiful digital reality.</p>
+      <div class="hero-buttons">
+        <a href="#contact"     class="btn btn-primary btn-ripple"><i class="fas fa-paper-plane" aria-hidden="true"></i> Hire Me</a>
+        <a href="assets/Samuel_Eshete_CV.pdf" class="btn btn-outline btn-ripple" download aria-label="Download Samuel Eshete's CV"><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
+        <a href="#portfolio"   class="btn btn-ghost btn-ripple"><i class="fas fa-eye" aria-hidden="true"></i> View Projects</a>
+      </div>
+      <div class="hero-socials" role="list" aria-label="Social links">
+        <a href="https://github.com/samueleshete-code"     class="social-icon" aria-label="GitHub profile"   target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/samueleshete/" class="social-icon" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="mailto:seshetetechpro@gmail.com"           class="social-icon" aria-label="Send email"       role="listitem"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual" data-aos="fade-left" aria-hidden="true">
+      <div class="hero-image-wrapper">
+        <div class="hero-image-ring ring-1"></div>
+        <div class="hero-image-ring ring-2"></div>
+        <div class="hero-image-ring ring-3"></div>
+        <div class="hero-image-container">
+          <img src="assets/sami.JPG" alt="Samuel Eshete, Frontend Web Developer" class="hero-photo" loading="eager" width="420" height="420" />
+        </div>
+        <div class="hero-badge-card card-experience">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <div><span class="badge-number">2+</span><span class="badge-label">Years Learning</span></div>
+        </div>
+        <div class="hero-badge-card card-projects">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <div><span class="badge-number">15+</span><span class="badge-label">Projects</span></div>
+        </div>
+        <div class="hero-badge-card card-tech">
+          <i class="fas fa-star" aria-hidden="true"></i>
+          <div><span class="badge-number">10+</span><span class="badge-label">Technologies</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <a href="#about" class="scroll-down" tabindex="-1"><span></span><span></span><span></span></a>
+  </div>
+</section>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Get to know me</span>
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      <p class="section-subtitle">A passionate developer building the future of the web, one line at a time.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-side" data-aos="fade-right">
+        <div class="about-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="Samuel working" class="about-img" loading="lazy" />
+          <div class="about-experience-badge">
+            <span class="exp-number">2+</span>
+            <span class="exp-label">Years of Learning & Building</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text-side" data-aos="fade-left">
+        <h3 class="about-subtitle">Frontend Developer & Creative Problem Solver</h3>
+        <p class="about-description">I'm <strong>Samuel Eshete</strong>, a passionate frontend developer with a deep love for building clean, accessible, and visually stunning web experiences. My journey started with curiosity about how things work on the web, and it has evolved into a serious craft.</p>
+        <p class="about-description">Currently interning at <strong>SoftGrid Solutions</strong>, I work on real-world projects that push me to grow daily. I'm driven by the intersection of design and technology — creating products that are not just functional, but delightful to use.</p>
+        <div class="about-highlights">
+          <div class="highlight-item"><i class="fas fa-check-circle"></i> Clean & Semantic Code</div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i> Responsive & Mobile-First</div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i> Performance Optimized</div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i> Accessibility Focused</div>
+        </div>
+        <div class="about-actions">
+          <a href="#contact" class="btn btn-primary btn-ripple"><i class="fas fa-comments" aria-hidden="true"></i> Let's Talk</a>
+          <a href="assets/Samuel_Eshete_CV.pdf" class="btn btn-outline btn-ripple" download aria-label="Download Samuel Eshete's CV"><i class="fas fa-file-alt" aria-hidden="true"></i> Download CV</a>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats" data-aos="fade-up" role="list" aria-label="Statistics">
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true"><i class="fas fa-rocket"></i></div>
+        <div class="stat-number counter" data-target="15" aria-label="15 projects completed">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true"><i class="fas fa-tools"></i></div>
+        <div class="stat-number counter" data-target="10" aria-label="10 technologies learned">0</div>
+        <div class="stat-label">Technologies Learned</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true"><i class="fas fa-smile"></i></div>
+        <div class="stat-number counter" data-target="8" aria-label="8 happy clients">0</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></div>
+        <div class="stat-number counter" data-target="1" aria-label="1 internship">0</div>
+        <div class="stat-label">Internship Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section class="skills section" id="skills">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">What I know</span>
+      <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+      <p class="section-subtitle">Technologies and tools I use to bring ideas to life.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skills-col" data-aos="fade-right">
+        <h3 class="skills-col-title"><i class="fas fa-code"></i> Technical Skills</h3>
+        <div class="skill-item">
+          <div class="skill-info"><span>HTML5</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 95%"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>CSS3 / SCSS</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="CSS3 90%"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JavaScript (ES6+)</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript 85%"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>React.js</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="React.js 78%"><div class="skill-fill" data-width="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Next.js</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Next.js 70%"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>REST API</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="REST API 75%"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+      </div>
+      <div class="skills-col" data-aos="fade-left">
+        <h3 class="skills-col-title"><i class="fas fa-star"></i> Professional Skills</h3>
+        <div class="skill-item">
+          <div class="skill-info"><span>Responsive Design</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Responsive Design 92%"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>UI/UX Design</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX Design 80%"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Git &amp; GitHub</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Git and GitHub 85%"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Problem Solving</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Problem Solving 88%"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Communication</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Communication 90%"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Team Collaboration</span><span class="skill-pct">87%</span></div>
+          <div class="skill-bar" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Team Collaboration 87%"><div class="skill-fill" data-width="87"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-stack" data-aos="fade-up">
+      <div class="tech-item"><i class="fab fa-html5"></i><span>HTML5</span></div>
+      <div class="tech-item"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+      <div class="tech-item"><i class="fab fa-js-square"></i><span>JavaScript</span></div>
+      <div class="tech-item"><i class="fab fa-react"></i><span>React</span></div>
+      <div class="tech-item"><i class="fab fa-git-alt"></i><span>Git</span></div>
+      <div class="tech-item"><i class="fab fa-github"></i><span>GitHub</span></div>
+      <div class="tech-item"><i class="fas fa-mobile-alt"></i><span>Responsive</span></div>
+      <div class="tech-item"><i class="fas fa-palette"></i><span>UI/UX</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES SECTION ==================== -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">What I offer</span>
+      <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
+      <p class="section-subtitle">Providing premium digital solutions tailored to your needs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3 class="service-title">Frontend Development</h3>
+        <p class="service-desc">Building fast, responsive, and accessible frontends with HTML, CSS, and JavaScript. Clean code, pixel-perfect design.</p>
+        <div class="service-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3 class="service-title">Responsive Design</h3>
+        <p class="service-desc">Creating seamless experiences across all devices — desktop, tablet, and mobile with fluid, adaptive layouts.</p>
+        <div class="service-tags"><span>Flexbox</span><span>Grid</span><span>Media Queries</span></div>
+      </div>
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon"><i class="fas fa-rocket"></i></div>
+        <h3 class="service-title">Landing Page Design</h3>
+        <p class="service-desc">Conversion-focused landing pages with stunning visuals, smooth animations, and compelling CTAs that convert visitors.</p>
+        <div class="service-tags"><span>Design</span><span>Animation</span><span>SEO</span></div>
+      </div>
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
+        <h3 class="service-title">Website Redesign</h3>
+        <p class="service-desc">Modernizing outdated websites with a fresh, contemporary look while preserving brand identity and improving performance.</p>
+        <div class="service-tags"><span>Redesign</span><span>UI/UX</span><span>Performance</span></div>
+      </div>
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon"><i class="fas fa-user-circle"></i></div>
+        <h3 class="service-title">Portfolio Development</h3>
+        <p class="service-desc">Crafting impressive personal portfolios that tell your story, showcase your work, and leave a lasting impression on viewers.</p>
+        <div class="service-tags"><span>Portfolio</span><span>Branding</span><span>Animation</span></div>
+      </div>
+      <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="350">
+        <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h3 class="service-title">E-Commerce Development</h3>
+        <p class="service-desc">Building functional, beautiful online stores with intuitive product listings, cart systems, and checkout flows.</p>
+        <div class="service-tags"><span>E-Commerce</span><span>React</span><span>UX</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO SECTION ==================== -->
+<section class="portfolio section" id="portfolio">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">My Work</span>
+      <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+      <p class="section-subtitle">A selection of real-world projects I've designed and built.</p>
+    </div>
+    <div class="portfolio-filters" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="react">React</button>
+      <button class="filter-btn" data-filter="html-css">HTML/CSS</button>
+      <button class="filter-btn" data-filter="javascript">JavaScript</button>
+      <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+
+      <!-- Project 1: Restaurant Website -->
+      <div class="project-card" data-category="html-css javascript" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Restaurant Website — modern responsive restaurant site with interactive menu, chef section, reservations, and smooth animations" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://restaurant-website-ruddy-five.vercel.app/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Restaurant Website live demo"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Restaurant · HTML/CSS · JavaScript</span></div>
+          <h3 class="project-title">Restaurant Website</h3>
+          <p class="project-desc">Modern responsive restaurant website with elegant landing page, interactive menu, chef section, customer testimonials, online reservation, and smooth animations.</p>
+          <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://restaurant-website-ruddy-five.vercel.app/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View Restaurant Website live demo"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Clothes E-Commerce -->
+      <div class="project-card" data-category="html-css javascript ecommerce" data-aos="fade-up" data-aos-delay="150">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Clothes E-Commerce — fully responsive Ethiopian clothing store with shopping cart, categories, and featured products" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://clothes-five-iota.vercel.app/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Clothes E-Commerce live demo"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Fashion · E-Commerce</span></div>
+          <h3 class="project-title">Clothes E-Commerce</h3>
+          <p class="project-desc">Fully responsive Ethiopian clothing e-commerce website featuring product listings, shopping cart, categories, featured products, and an attractive shopping experience.</p>
+          <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://clothes-five-iota.vercel.app/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View Clothes E-Commerce live demo"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: TalentHub Freelance Marketplace -->
+      <div class="project-card" data-category="react" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="TalentHub Freelance Marketplace — React platform where clients post projects and freelancers discover opportunities with modern dashboard" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://talenthub-freelance-marketplace.vercel.app/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open TalentHub Freelance Marketplace live demo"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">React · Marketplace</span></div>
+          <h3 class="project-title">TalentHub Freelance Marketplace</h3>
+          <p class="project-desc">Professional freelance marketplace where clients post projects and freelancers discover opportunities. Includes authentication UI, project listings, modern dashboard, and responsive design.</p>
+          <div class="project-tech"><span>React</span><span>JavaScript</span><span>CSS3</span></div>
+          <div class="project-links">
+            <a href="https://talenthub-freelance-marketplace.vercel.app/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View TalentHub live demo"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: PharmaShop Pro -->
+      <div class="project-card" data-category="react ecommerce" data-aos="fade-up" data-aos-delay="250">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="PharmaShop Pro — React pharmacy e-commerce platform for browsing medicines, searching products, and managing shopping carts" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://pharmashop-pro-fqfy.vercel.app/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open PharmaShop Pro live demo"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">React · Pharmacy · E-Commerce</span></div>
+          <h3 class="project-title">PharmaShop Pro</h3>
+          <p class="project-desc">Pharmacy e-commerce platform allowing users to browse medicines, search products, manage shopping carts, and experience a clean and responsive shopping interface.</p>
+          <div class="project-tech"><span>React</span><span>JavaScript</span><span>CSS3</span></div>
+          <div class="project-links">
+            <a href="https://pharmashop-pro-fqfy.vercel.app/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View PharmaShop Pro live demo"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: AI Resume Builder -->
+      <div class="project-card" data-category="react" data-aos="fade-up" data-aos-delay="300">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80" alt="AI Resume Builder — React AI-powered resume builder with modern templates, real-time preview, and downloadable output" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://ai-resume-builder-mu-orcin.vercel.app/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open AI Resume Builder live demo"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">React · AI</span></div>
+          <h3 class="project-title">AI Resume Builder</h3>
+          <p class="project-desc">AI-powered resume builder that helps users generate professional resumes with modern templates, real-time preview, and downloadable output.</p>
+          <div class="project-tech"><span>React</span><span>AI API</span><span>JavaScript</span><span>CSS3</span></div>
+          <div class="project-links">
+            <a href="https://ai-resume-builder-mu-orcin.vercel.app/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View AI Resume Builder live demo"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6: Roba Traditional Clothing -->
+      <div class="project-card" data-category="business html-css javascript" data-aos="fade-up" data-aos-delay="350">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=80" alt="Roba Traditional Clothing — professional website for Ethiopian cultural fashion brand with product collections and modern responsive design" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://robatraditionalclothing.com/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Roba Traditional Clothing live site"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">Business Website</span></div>
+          <h3 class="project-title">Roba Traditional Clothing</h3>
+          <p class="project-desc">Professional website for Roba Traditional Clothing, showcasing Ethiopian cultural fashion, product collections, company information, and responsive modern design.</p>
+          <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://robatraditionalclothing.com/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View Roba Traditional Clothing live site"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 7: Wulu Debirhan Organization -->
+      <div class="project-card" data-category="business html-css" data-aos="fade-up" data-aos-delay="400">
+        <div class="project-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80" alt="Wulu Debirhan Organization — responsive NGO website presenting mission, programs, projects, gallery, and donation awareness" loading="lazy" width="600" height="210" />
+          <div class="project-overlay" aria-hidden="true">
+            <a href="https://wuludebirhan.org.et/" class="overlay-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Wulu Debirhan Organization live site"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta"><span class="project-category">NGO Website</span></div>
+          <h3 class="project-title">Wulu Debirhan Organization</h3>
+          <p class="project-desc">Responsive organizational website for Wulu Debirhan, presenting its mission, programs, projects, news, gallery, contact information, and donation awareness.</p>
+          <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://wuludebirhan.org.et/" class="project-btn primary" target="_blank" rel="noopener noreferrer" aria-label="View Wulu Debirhan Organization live site"><i class="fas fa-globe" aria-hidden="true"></i> View Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESUME SECTION ==================== -->
+<section class="resume section" id="resume">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">My Journey</span>
+      <h2 class="section-title">My <span class="gradient-text">Resume</span></h2>
+      <p class="section-subtitle">A timeline of my education, experience, and certifications.</p>
+    </div>
+    <div class="resume-grid">
+      <div class="resume-col" data-aos="fade-right">
+        <h3 class="resume-col-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-date"><i class="fas fa-calendar"></i> 2022 – Present</span>
+              <h4>BSc. Information Technology</h4>
+              <p class="timeline-org">Addis Ababa University</p>
+              <p>Studying computer science fundamentals, software engineering, and modern web development technologies.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-date"><i class="fas fa-calendar"></i> 2021 – 2022</span>
+              <h4>Frontend Web Development Bootcamp</h4>
+              <p class="timeline-org">ALX Africa / Online</p>
+              <p>Intensive training in HTML, CSS, JavaScript, React, and modern web development practices.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-date"><i class="fas fa-calendar"></i> 2019 – 2021</span>
+              <h4>High School Diploma</h4>
+              <p class="timeline-org">Addis Ababa Preparatory School</p>
+              <p>Graduated with distinction in Mathematics and Natural Sciences.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resume-col" data-aos="fade-left">
+        <h3 class="resume-col-title"><i class="fas fa-briefcase"></i> Experience & Certifications</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot active"></div>
+            <div class="timeline-content glass-card active">
+              <span class="timeline-date"><i class="fas fa-calendar" aria-hidden="true"></i> <time datetime="2024-01">Jan 2024</time> – Present</span>
+              <h4>Frontend Web Developer Intern</h4>
+              <p class="timeline-org">SoftGrid Solutions</p>
+              <p>Building responsive UIs, collaborating with designers, implementing REST APIs, and contributing to production web applications.</p>
+              <div class="timeline-tags"><span>React</span><span>CSS3</span><span>REST API</span><span>Git</span></div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-date"><i class="fas fa-calendar" aria-hidden="true"></i> <time datetime="2023">2023</time></span>
+              <h4>React Developer Certificate</h4>
+              <p class="timeline-org">Meta / Coursera</p>
+              <p>Completed professional React development certification covering hooks, state management, and advanced patterns.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-date"><i class="fas fa-calendar" aria-hidden="true"></i> <time datetime="2022">2022</time></span>
+              <h4>Responsive Web Design Certificate</h4>
+              <p class="timeline-org">freeCodeCamp</p>
+              <p>Certified in responsive web design, CSS Grid, Flexbox, and modern layout techniques.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="resume-cta" data-aos="fade-up">
+      <a href="assets/Samuel_Eshete_CV.pdf" class="btn btn-primary btn-lg btn-ripple" download aria-label="Download Samuel Eshete's full resume PDF">
+        <i class="fas fa-download" aria-hidden="true"></i> Download Full Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS SECTION ==================== -->
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Kind Words</span>
+      <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+      <p class="section-subtitle">Feedback from clients and collaborators I've worked with.</p>
+    </div>
+    <div class="testimonials-wrapper" data-aos="fade-up">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-quote" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">Samuel is an exceptional developer. His attention to detail and ability to translate designs into flawless, responsive code is remarkable. He delivered our project ahead of schedule with zero issues.</p>
+          <div class="testimonial-rating" aria-label="5 out of 5 stars"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="Michael Chen" loading="lazy" width="56" height="56" />
+            <div><strong>Michael Chen</strong><span>CTO, TechStart Inc.</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-quote" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">Working with Samuel was a pleasure. He understood our vision immediately and created a beautiful, modern website that perfectly represents our brand. The animations are absolutely stunning!</p>
+          <div class="testimonial-rating" aria-label="5 out of 5 stars"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="Sarah Williams" loading="lazy" width="56" height="56" />
+            <div><strong>Sarah Williams</strong><span>Founder, Bloom Beauty</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-quote" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">Samuel's code quality is outstanding. Clean, well-documented, and highly maintainable. His frontend skills are top-notch and he's always proactive in suggesting improvements. Highly recommend!</p>
+          <div class="testimonial-rating" aria-label="5 out of 5 stars"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Daniel Rowan" loading="lazy" width="56" height="56" />
+            <div><strong>Daniel Rowan</strong><span>Lead Developer, SoftGrid Solutions</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-quote" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+          <p class="testimonial-text">Samuel redesigned our e-commerce site and the results were incredible. Conversion rates went up by 40% and customers frequently compliment the new design. He truly understands user experience.</p>
+          <div class="testimonial-rating" aria-label="5 out of 5 stars"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Natalya Petrov" loading="lazy" width="56" height="56" />
+            <div><strong>Natalya Petrov</strong><span>Owner, Naty Fashion Store</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials-controls">
+        <button class="testi-btn prev" id="testiPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-btn next" id="testiNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+      <p class="section-subtitle">Have a project in mind? Let's build something amazing together.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <h3>Let's Start a Conversation</h3>
+        <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of something great.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><strong>Location</strong><span>Addis Ababa, Ethiopia</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div><strong>Email</strong><span>seshetetechpro@gmail.com</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div><strong>Phone</strong><span>+251 99 184 9032</span></div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/samueleshete-code" class="social-link" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/samueleshete/" class="social-link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:seshetetechpro@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="contact-form-wrapper" data-aos="fade-left">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <div class="input-wrapper"><i class="fas fa-user" aria-hidden="true"></i><input type="text" id="name" name="name" placeholder="John Doe" autocomplete="name" required aria-required="true" aria-describedby="nameError" /></div>
+              <span class="form-error" id="nameError" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <div class="input-wrapper"><i class="fas fa-envelope" aria-hidden="true"></i><input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required aria-required="true" aria-describedby="emailError" /></div>
+              <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <div class="input-wrapper"><i class="fas fa-tag" aria-hidden="true"></i><input type="text" id="subject" name="subject" placeholder="Project Inquiry" required aria-required="true" aria-describedby="subjectError" /></div>
+            <span class="form-error" id="subjectError" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <div class="input-wrapper textarea-wrapper"><i class="fas fa-comment-alt" aria-hidden="true"></i><textarea id="message" name="message" placeholder="Tell me about your project..." rows="5" required aria-required="true" aria-describedby="messageError"></textarea></div>
+            <span class="form-error" id="messageError" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-ripple" id="submitBtn">
+            <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+            <span class="btn-loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+          </button>
+          <div class="form-success" id="formSuccess" style="display:none;">
+            <i class="fas fa-check-circle"></i> Message sent successfully! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo"><span class="logo-bracket">&lt;</span>SE<span class="logo-bracket">/&gt;</span></a>
+          <p>Building premium digital experiences with passion, precision, and purpose.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/samueleshete-code" aria-label="GitHub profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/samueleshete/" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:seshetetechpro@gmail.com" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Frontend Development</a></li>
+            <li><a href="#services">Responsive Design</a></li>
+            <li><a href="#services">Landing Pages</a></li>
+            <li><a href="#services">E-Commerce</a></li>
+            <li><a href="#services">Portfolio Sites</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+          <p><i class="fas fa-envelope"></i> seshetetechpro@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> +251 99 184 9032</p>
+          <a href="#contact" class="btn btn-primary btn-sm btn-ripple" style="margin-top:1rem;">Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Samuel Eshete. Crafted with <i class="fas fa-heart"></i> and <i class="fas fa-code"></i></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
