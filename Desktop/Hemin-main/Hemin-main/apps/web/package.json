@@ -1,0 +1,29 @@
+{
+  "name": "@hemin/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../scripts/generate-module-registry.mjs",
+    "dev": "npx next dev -p 3001",
+    "prebuild": "node ../../scripts/generate-module-registry.mjs",
+    "build": "npx next build",
+    "start": "npx next start -p 3001",
+    "lint": "npx next lint"
+  },
+  "dependencies": {
+    "@hemin/contracts": "*",
+    "@hemin/ui": "*",
+    "bootstrap": "5.3.8",
+    "bootstrap-icons": "1.13.1",
+    "next": "^16.2.10",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "5.7.3"
+  }
+}
